@@ -1,0 +1,27 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "yarn build:lezer-caml && yarn build:codemirror-caml",
+    "build:lezer-caml": "cd lezer-caml && yarn build",
+    "build:codemirror-caml": "cd codemirror-caml && yarn build",
+    "lint": "e=0; yarn lint:lezer-caml || e=1; yarn lint:codemirror-caml || e=1; exit $e",
+    "lint:lezer-caml": "cd lezer-caml && yarn lint",
+    "lint:codemirror-caml": "cd codemirror-caml && yarn lint",
+    "format": "e=0; yarn format:lezer-caml || e=1; yarn format:codemirror-caml || e=1; exit $e",
+    "format:lezer-caml": "cd lezer-caml && yarn format",
+    "format:codemirror-caml": "cd codemirror-caml && yarn format",
+    "format:fix": "e=0; yarn format:fix:lezer-caml || e=1; yarn format:fix:codemirror-caml || e=1; exit $e",
+    "format:fix:lezer-caml": "cd lezer-caml && yarn format:fix",
+    "format:fix:codemirror-caml": "cd codemirror-caml && yarn format:fix",
+    "doc": "e=0; yarn doc:lezer-caml || e=1; yarn doc:codemirror-caml || e=1; exit $e",
+    "doc:lezer-caml": "cd lezer-caml && yarn doc",
+    "doc:codemirror-caml": "cd codemirror-caml && yarn doc",
+    "test": "e=0; yarn test:lezer-caml || e=1; yarn test:codemirror-caml || e=1; exit $e",
+    "test:lezer-caml": "cd lezer-caml && yarn test",
+    "test:codemirror-caml": "cd codemirror-caml && yarn test",
+    "ci": "e=0; yarn ci:lezer-caml || e=1; yarn ci:codemirror-caml || e=1; exit $e",
+    "ci:lezer-caml": "cd lezer-caml && yarn ci",
+    "ci:codemirror-caml": "cd codemirror-caml && yarn ci"
+  },
+  "packageManager": "yarn@4.18.1"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "@wikibonsai/codemirror-caml",
+  "version": "0.1.0",
+  "description": "CodeMirror 6 live-preview extension for CAML attributes",
+  "license": "MIT",
+  "author": {
+    "name": "manunamz",
+    "email": "75578970+manunamz@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wikibonsai/codemirror-caml.git"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "source": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "browser": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "rollup -c && tsc -p tsconfig.build.json",
+    "clean": "del dist",
+    "build:clean": "yarn clean && yarn build",
+    "lint": "e=0; eslint \"src/**/*.ts\" \"test/**/*.ts\" || e=1; before-spec; type-placement; exit $e",
+    "format": "eslint --config eslint.format.mjs \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:fix": "eslint --config eslint.format.mjs --fix \"src/**/*.ts\" \"test/**/*.ts\"",
+    "doc": "doc",
+    "test": "yarn clean && yarn build && nyc mocha",
+    "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e"
+  },
+  "packageManager": "yarn@4.18.1",
+  "resolutions": {
+    "@wikibonsai/caml": "portal:../../../base/caml",
+    "@wikibonsai/twine-utils": "portal:../../../base/twine-utils",
+    "@wikibonsai/wikirefs": "portal:../../../base/wikirefs",
+    "@wikibonsai/kernel-contract": "portal:../../../base/kernel-contract"
+  },
+  "dependencies": {
+    "@wikibonsai/twine-utils": "^0.1.0",
+    "@wikibonsai/wikirefs": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@codemirror/language": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@wikibonsai/lezer-caml": "^0.1.0"
+  },
+  "devDependencies": {
+    "@codemirror/lang-markdown": "^6.5.2",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.43.11",
+    "@lezer/common": "^1.0.0",
+    "@lezer/markdown": "^1.7.2",
+    "@wikibonsai/caml-spec": "portal:../../../base/caml/spec",
+    "@wikibonsai/lezer-caml": "portal:../lezer-caml",
+    "@wikibonsai/lezer-wikirefs": "portal:../../codemirror-wikirefs/lezer-wikirefs",
+    "@wikibonsai/soil-kit": "portal:../../../base/soil-kit/ts",
+    "@wikibonsai/wikirefs-spec": "portal:../../../base/wikirefs/spec"
+  }
+}

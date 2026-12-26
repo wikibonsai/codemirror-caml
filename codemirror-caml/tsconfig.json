@@ -1,0 +1,13 @@
+{
+  "extends": "@wikibonsai/soil-kit/config/tsconfig.bundler.json",
+  "include": ["src"],
+  "exclude": ["dist", "node_modules", "coverage"],
+  "//": "ts-node runs the mocha suite in CommonJS; the rollup/build passes keep the bundler ESNext target from the base.",
+  "ts-node": {
+    "files": true,
+    "compilerOptions": {
+      "module": "commonjs",
+      "moduleResolution": "node"
+    }
+  }
+}
